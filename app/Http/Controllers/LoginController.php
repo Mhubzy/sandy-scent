@@ -35,6 +35,10 @@ class LoginController extends Controller
         if (Auth::attempt($credentials, $remember)) {
             $request->session()->regenerate();
 
+            if($request->user()->isAdmin()){
+                return redirect()->route('admin.dashboard');
+            }
+
             return redirect()->route('dashboard')->with('success', 'You are now logged in.');
         } else {
             return back()->withErrors([
@@ -50,6 +54,6 @@ class LoginController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/')->with('success', 'You have been logged out.');
+        return redirect('login')->with('success', 'You have been logged out.');
     }
 }

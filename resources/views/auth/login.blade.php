@@ -11,7 +11,7 @@
     <form action="{{ route('login.store') }}" method="POST">
         @csrf
         <div>
-            <label for="login">Login</label>
+            <label for="login">Email, phone number or username</label>
             <input type="text" name="login" id="login" value="{{ old('login') }}" required>
             @error('login')
                 <p>{{ $message }}</p>

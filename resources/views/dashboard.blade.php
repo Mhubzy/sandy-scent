@@ -11,6 +11,8 @@
 
     @if (session('success'))
         <p>{{ session('success') }}</p>
+    @else
+        <p>{{ session('error') }}</p>
     @endif
 
     <form action="{{ route ('logout') }}" method="POST">
